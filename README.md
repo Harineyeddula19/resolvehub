@@ -96,6 +96,66 @@ Authentication is implemented using JWT-based access tokens and password hashing
 ### 8. Audit Logging
 
 Records important support operations to provide traceability and accountability.
+## Application Showcase
+
+The following screenshots demonstrate ResolveHub's role-based workspaces, ticket management, intelligent recommendations, and incident management workflows using demonstration data.
+
+### 1. Login Interface
+
+Role-based authentication for employees, technicians, and administrators.
+
+![Login Interface](docs/screenshots/login.png)
+
+### 2. Administrator Dashboard
+
+Centralized overview of ticket volumes, resolution status, and SLA performance.
+
+![Administrator Dashboard](docs/screenshots/admin-dashboard.png)
+
+### 3. Ticket Management
+
+Ticket tracking, search, filtering, priority management, and technician assignment.
+
+![Ticket Management](docs/screenshots/ticket-management.png)
+
+### 4. Intelligent Duplicate Detection
+
+TF-IDF and cosine similarity identify potentially related tickets for human review.
+
+![Duplicate Detection](docs/screenshots/duplicate-detection.png)
+
+### 5. Historical Incident Recommendations
+
+Previously resolved incidents are recommended as references for recurring issues.
+
+![Historical Incidents](docs/screenshots/historical-incidents.png)
+
+### 6. Active Incident Recommendations
+
+Related tickets can be linked to existing active incidents.
+
+![Active Incidents](docs/screenshots/active-incidents.png)
+
+### 7. Incident Management
+
+Administrators can manage grouped tickets and resolve shared incidents.
+
+![Incident Management](docs/screenshots/incident-management.png)
+
+### 8. Technician Workspace
+
+Technicians can view assigned tickets, update permitted statuses, and identify related issues.
+
+![Technician Workspace](docs/screenshots/technician-workspace.png)
+
+### 9. Employee Workspace
+
+Employees can report issues and track their own submitted tickets through a restricted interface.
+
+![Employee Workspace](docs/screenshots/employee-workspace.png)
+
+---
+
 
 ## Technology Stack
 
