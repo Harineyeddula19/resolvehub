@@ -1,16 +1,59 @@
 name: Checks
+
 on: [push, pull_request]
+
 jobs:
   checks:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: resolvehub_user
+          POSTGRES_PASSWORD: resolvehub_ci_password
+          POSTGRES_DB: resolvehub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U resolvehub_user -d resolvehub_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: resolvehub_test
+      DB_USER: resolvehub_user
+      DB_PASSWORD: resolvehub_ci_password
+      JWT_SECRET: resolvehub_ci_testing_secret_not_for_production_2026
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r backend/requirements.txt
-      - run: cd backend && python -m pytest -v
-      - uses: actions/setup-node@v4
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run backend tests
+        working-directory: backend
+        run: python -m pytest -v
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: cd frontend && npm install && npm run build
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
